@@ -1,0 +1,44 @@
+{
+  "sql": "BEGIN;\r\nSELECT cancelar_analisis(2,1,'Se reprogramará la revisión del sitio.');\r\nCOMMIT;\r\nSELECT id,estado,motivo_cancelacion FROM analisis WHERE id=2;\r\nSELECT evento FROM auditoria WHERE analisis_id=2;\r\n",
+  "resultados": [
+    {
+      "command": "BEGIN",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "SELECT",
+      "rowCount": 1,
+      "rows": [
+        {
+          "cancelar_analisis": ""
+        }
+      ]
+    },
+    {
+      "command": "COMMIT",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "SELECT",
+      "rowCount": 1,
+      "rows": [
+        {
+          "id": "2",
+          "estado": "cancelado",
+          "motivo_cancelacion": "Se reprogramará la revisión del sitio."
+        }
+      ]
+    },
+    {
+      "command": "SELECT",
+      "rowCount": 1,
+      "rows": [
+        {
+          "evento": "cancelacion"
+        }
+      ]
+    }
+  ]
+}

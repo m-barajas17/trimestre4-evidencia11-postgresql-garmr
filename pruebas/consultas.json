@@ -1,0 +1,72 @@
+{
+  "sql": "-- G1: sitios por pyme\r\nSELECT pyme_id,count(*) sitios FROM sitio GROUP BY pyme_id ORDER BY 1;\r\n-- G2: riesgo agregado\r\nSELECT * FROM resumen_riesgo ORDER BY analisis_id;\r\n-- G3: informes de ambas audiencias\r\nSELECT analisis_id,tipo,version FROM informe WHERE analisis_id=1 ORDER BY tipo;\r\n-- G4: último análisis del sitio\r\nSELECT id,estado FROM analisis WHERE sitio_id=1 ORDER BY creado_en DESC LIMIT 1;\r\n",
+  "resultados": [
+    {
+      "command": "SELECT",
+      "rowCount": 2,
+      "rows": [
+        {
+          "pyme_id": "1",
+          "sitios": "1"
+        },
+        {
+          "pyme_id": "2",
+          "sitios": "1"
+        }
+      ]
+    },
+    {
+      "command": "SELECT",
+      "rowCount": 3,
+      "rows": [
+        {
+          "analisis_id": "1",
+          "pyme_id": "1",
+          "estado": "finalizado",
+          "hallazgos": "2",
+          "altos": "1"
+        },
+        {
+          "analisis_id": "2",
+          "pyme_id": "1",
+          "estado": "pendiente",
+          "hallazgos": "0",
+          "altos": "0"
+        },
+        {
+          "analisis_id": "3",
+          "pyme_id": "2",
+          "estado": "pendiente",
+          "hallazgos": "0",
+          "altos": "0"
+        }
+      ]
+    },
+    {
+      "command": "SELECT",
+      "rowCount": 2,
+      "rows": [
+        {
+          "analisis_id": "1",
+          "tipo": "ejecutivo",
+          "version": 1
+        },
+        {
+          "analisis_id": "1",
+          "tipo": "tecnico",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "command": "SELECT",
+      "rowCount": 1,
+      "rows": [
+        {
+          "id": "2",
+          "estado": "pendiente"
+        }
+      ]
+    }
+  ]
+}

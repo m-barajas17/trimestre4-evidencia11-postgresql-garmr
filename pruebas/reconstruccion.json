@@ -1,0 +1,1327 @@
+{
+  "aprobada": true,
+  "bases": [
+    "mb_garmr_a",
+    "mb_garmr_b"
+  ],
+  "snapshot_a": {
+    "conteos": {
+      "pyme": 2,
+      "usuario": 3,
+      "sitio": 2,
+      "analisis": 3,
+      "hallazgo": 2,
+      "informe": 2,
+      "auditoria": 1
+    },
+    "datos": {
+      "pyme": [
+        {
+          "id": "1",
+          "nombre": "Café Nube Demo"
+        },
+        {
+          "id": "2",
+          "nombre": "Tienda Brisa Demo"
+        }
+      ],
+      "usuario": [
+        {
+          "id": "1",
+          "pyme_id": "1",
+          "nombre": "Miguel Demo",
+          "correo": "miguel@example.test",
+          "rol": "propietario"
+        },
+        {
+          "id": "2",
+          "pyme_id": "1",
+          "nombre": "Analista Demo",
+          "correo": "analista@example.test",
+          "rol": "analista"
+        },
+        {
+          "id": "3",
+          "pyme_id": "2",
+          "nombre": "Sofía Demo",
+          "correo": "sofia@example.test",
+          "rol": "propietario"
+        }
+      ],
+      "sitio": [
+        {
+          "id": "1",
+          "pyme_id": "1",
+          "nombre": "Café Nube Demo",
+          "url": "https://cafe.example",
+          "autorizado": true
+        },
+        {
+          "id": "2",
+          "pyme_id": "2",
+          "nombre": "Tienda Brisa Demo",
+          "url": "https://tienda.example",
+          "autorizado": true
+        }
+      ],
+      "analisis": [
+        {
+          "id": "1",
+          "pyme_id": "1",
+          "sitio_id": "1",
+          "solicitante_id": "1",
+          "estado": "finalizado",
+          "motivo_cancelacion": null,
+          "creado_en": "2026-11-23T15:00:00.000Z"
+        },
+        {
+          "id": "2",
+          "pyme_id": "1",
+          "sitio_id": "1",
+          "solicitante_id": "1",
+          "estado": "pendiente",
+          "motivo_cancelacion": null,
+          "creado_en": "2026-11-23T16:00:00.000Z"
+        },
+        {
+          "id": "3",
+          "pyme_id": "2",
+          "sitio_id": "2",
+          "solicitante_id": "3",
+          "estado": "pendiente",
+          "motivo_cancelacion": null,
+          "creado_en": "2026-11-23T17:00:00.000Z"
+        }
+      ],
+      "hallazgo": [
+        {
+          "id": "1",
+          "analisis_id": "1",
+          "titulo": "Cabecera Content-Security-Policy ausente",
+          "severidad": "media",
+          "evidencia": "Respuesta simulada sin CSP",
+          "recomendacion": "Definir y probar una política de contenido",
+          "explicacion": "Solicite al proveedor configurar una protección adicional del navegador."
+        },
+        {
+          "id": "2",
+          "analisis_id": "1",
+          "titulo": "Cookie de sesión sin atributo Secure",
+          "severidad": "alta",
+          "evidencia": "Set-Cookie simulado sin Secure",
+          "recomendacion": "Aplicar Secure y usar HTTPS",
+          "explicacion": "Revise que la sesión se transmita solo por conexión cifrada."
+        }
+      ],
+      "informe": [
+        {
+          "id": "1",
+          "analisis_id": "1",
+          "tipo": "tecnico",
+          "version": 1,
+          "contenido": "Informe simulado: dos hallazgos de configuración; no demuestra explotación."
+        },
+        {
+          "id": "2",
+          "analisis_id": "1",
+          "tipo": "ejecutivo",
+          "version": 1,
+          "contenido": "Priorice proteger la sesión y coordine los ajustes con su proveedor."
+        }
+      ],
+      "auditoria": [
+        {
+          "id": "1",
+          "analisis_id": "1",
+          "evento": "finalizacion_demo",
+          "creado_en": "2026-11-23T15:01:00.000Z"
+        }
+      ]
+    },
+    "restricciones": [
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_check",
+        "tipo": "c",
+        "definicion": "CHECK ((((estado = 'cancelado'::text) AND (motivo_cancelacion IS NOT NULL) AND ((length(btrim((motivo_cancelacion)::text)) >= 1) AND (length(btrim((motivo_cancelacion)::text)) <= 250))) OR ((estado <> 'cancelado'::text) AND (motivo_cancelacion IS NULL))))"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_creado_en_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL creado_en"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_estado_check",
+        "tipo": "c",
+        "definicion": "CHECK ((estado = ANY (ARRAY['pendiente'::text, 'en_proceso'::text, 'finalizado'::text, 'fallido'::text, 'cancelado'::text])))"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_estado_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL estado"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_pyme_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (pyme_id) REFERENCES pyme(id)"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_pyme_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL pyme_id"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_sitio_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL sitio_id"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_sitio_id_pyme_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (sitio_id, pyme_id) REFERENCES sitio(id, pyme_id)"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_solicitante_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL solicitante_id"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_solicitante_id_pyme_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (solicitante_id, pyme_id) REFERENCES usuario(id, pyme_id)"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_analisis_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (analisis_id) REFERENCES analisis(id)"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_analisis_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL analisis_id"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_creado_en_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL creado_en"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_evento_check",
+        "tipo": "c",
+        "definicion": "CHECK ((length(btrim(evento)) > 0))"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_evento_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL evento"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_analisis_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (analisis_id) REFERENCES analisis(id)"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_analisis_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL analisis_id"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_evidencia_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL evidencia"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_explicacion_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL explicacion"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_recomendacion_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL recomendacion"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_severidad_check",
+        "tipo": "c",
+        "definicion": "CHECK ((severidad = ANY (ARRAY['alta'::text, 'media'::text, 'baja'::text])))"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_severidad_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL severidad"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_titulo_check",
+        "tipo": "c",
+        "definicion": "CHECK ((length(btrim(titulo)) >= 5))"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_titulo_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL titulo"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_analisis_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (analisis_id) REFERENCES analisis(id)"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_analisis_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL analisis_id"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_analisis_id_tipo_version_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (analisis_id, tipo, version)"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_contenido_check",
+        "tipo": "c",
+        "definicion": "CHECK ((length(btrim(contenido)) > 0))"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_contenido_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL contenido"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_tipo_check",
+        "tipo": "c",
+        "definicion": "CHECK ((tipo = ANY (ARRAY['tecnico'::text, 'ejecutivo'::text])))"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_tipo_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL tipo"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_version_check",
+        "tipo": "c",
+        "definicion": "CHECK ((version > 0))"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_version_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL version"
+      },
+      {
+        "tabla": "pyme",
+        "nombre": "pyme_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "pyme",
+        "nombre": "pyme_nombre_check",
+        "tipo": "c",
+        "definicion": "CHECK ((length(btrim(nombre)) >= 3))"
+      },
+      {
+        "tabla": "pyme",
+        "nombre": "pyme_nombre_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL nombre"
+      },
+      {
+        "tabla": "pyme",
+        "nombre": "pyme_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_autorizado_check",
+        "tipo": "c",
+        "definicion": "CHECK ((autorizado = true))"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_autorizado_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL autorizado"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_id_pyme_id_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (id, pyme_id)"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_nombre_check",
+        "tipo": "c",
+        "definicion": "CHECK ((length(btrim(nombre)) >= 3))"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_nombre_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL nombre"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_pyme_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (pyme_id) REFERENCES pyme(id)"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_pyme_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL pyme_id"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_pyme_id_url_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (pyme_id, url)"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_url_check",
+        "tipo": "c",
+        "definicion": "CHECK ((url ~ '^https://[^ /]+'::text))"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_url_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL url"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_correo_check",
+        "tipo": "c",
+        "definicion": "CHECK (((correo = lower(btrim(correo))) AND (correo ~~ '%@%.%'::text)))"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_correo_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (correo)"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_correo_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL correo"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_id_pyme_id_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (id, pyme_id)"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_nombre_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL nombre"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_pyme_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (pyme_id) REFERENCES pyme(id)"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_pyme_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL pyme_id"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_rol_check",
+        "tipo": "c",
+        "definicion": "CHECK ((rol = ANY (ARRAY['propietario'::text, 'analista'::text, 'administrador'::text])))"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_rol_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL rol"
+      }
+    ],
+    "indices": [
+      {
+        "tablename": "analisis",
+        "indexname": "analisis_pkey",
+        "indexdef": "CREATE UNIQUE INDEX analisis_pkey ON public.analisis USING btree (id)"
+      },
+      {
+        "tablename": "analisis",
+        "indexname": "idx_analisis_sitio_fecha",
+        "indexdef": "CREATE INDEX idx_analisis_sitio_fecha ON public.analisis USING btree (sitio_id, creado_en DESC)"
+      },
+      {
+        "tablename": "auditoria",
+        "indexname": "auditoria_pkey",
+        "indexdef": "CREATE UNIQUE INDEX auditoria_pkey ON public.auditoria USING btree (id)"
+      },
+      {
+        "tablename": "hallazgo",
+        "indexname": "hallazgo_pkey",
+        "indexdef": "CREATE UNIQUE INDEX hallazgo_pkey ON public.hallazgo USING btree (id)"
+      },
+      {
+        "tablename": "hallazgo",
+        "indexname": "idx_hallazgo_analisis_severidad",
+        "indexdef": "CREATE INDEX idx_hallazgo_analisis_severidad ON public.hallazgo USING btree (analisis_id, severidad)"
+      },
+      {
+        "tablename": "informe",
+        "indexname": "informe_analisis_id_tipo_version_key",
+        "indexdef": "CREATE UNIQUE INDEX informe_analisis_id_tipo_version_key ON public.informe USING btree (analisis_id, tipo, version)"
+      },
+      {
+        "tablename": "informe",
+        "indexname": "informe_pkey",
+        "indexdef": "CREATE UNIQUE INDEX informe_pkey ON public.informe USING btree (id)"
+      },
+      {
+        "tablename": "pyme",
+        "indexname": "pyme_pkey",
+        "indexdef": "CREATE UNIQUE INDEX pyme_pkey ON public.pyme USING btree (id)"
+      },
+      {
+        "tablename": "sitio",
+        "indexname": "sitio_id_pyme_id_key",
+        "indexdef": "CREATE UNIQUE INDEX sitio_id_pyme_id_key ON public.sitio USING btree (id, pyme_id)"
+      },
+      {
+        "tablename": "sitio",
+        "indexname": "sitio_pkey",
+        "indexdef": "CREATE UNIQUE INDEX sitio_pkey ON public.sitio USING btree (id)"
+      },
+      {
+        "tablename": "sitio",
+        "indexname": "sitio_pyme_id_url_key",
+        "indexdef": "CREATE UNIQUE INDEX sitio_pyme_id_url_key ON public.sitio USING btree (pyme_id, url)"
+      },
+      {
+        "tablename": "usuario",
+        "indexname": "usuario_correo_key",
+        "indexdef": "CREATE UNIQUE INDEX usuario_correo_key ON public.usuario USING btree (correo)"
+      },
+      {
+        "tablename": "usuario",
+        "indexname": "usuario_id_pyme_id_key",
+        "indexdef": "CREATE UNIQUE INDEX usuario_id_pyme_id_key ON public.usuario USING btree (id, pyme_id)"
+      },
+      {
+        "tablename": "usuario",
+        "indexname": "usuario_pkey",
+        "indexdef": "CREATE UNIQUE INDEX usuario_pkey ON public.usuario USING btree (id)"
+      }
+    ],
+    "vistas": [
+      {
+        "viewname": "resumen_riesgo",
+        "definition": " SELECT a.id AS analisis_id,\n    a.pyme_id,\n    a.estado,\n    count(h.id) AS hallazgos,\n    count(h.id) FILTER (WHERE (h.severidad = 'alta'::text)) AS altos\n   FROM (analisis a\n     LEFT JOIN hallazgo h ON ((h.analisis_id = a.id)))\n  GROUP BY a.id;"
+      }
+    ],
+    "secuencias": [
+      {
+        "nombre": "analisis_id_seq",
+        "last_value": "3",
+        "is_called": true
+      },
+      {
+        "nombre": "auditoria_id_seq",
+        "last_value": "1",
+        "is_called": true
+      },
+      {
+        "nombre": "hallazgo_id_seq",
+        "last_value": "2",
+        "is_called": true
+      },
+      {
+        "nombre": "informe_id_seq",
+        "last_value": "2",
+        "is_called": true
+      },
+      {
+        "nombre": "pyme_id_seq",
+        "last_value": "2",
+        "is_called": true
+      },
+      {
+        "nombre": "sitio_id_seq",
+        "last_value": "2",
+        "is_called": true
+      },
+      {
+        "nombre": "usuario_id_seq",
+        "last_value": "3",
+        "is_called": true
+      }
+    ]
+  },
+  "snapshot_b": {
+    "conteos": {
+      "pyme": 2,
+      "usuario": 3,
+      "sitio": 2,
+      "analisis": 3,
+      "hallazgo": 2,
+      "informe": 2,
+      "auditoria": 1
+    },
+    "datos": {
+      "pyme": [
+        {
+          "id": "1",
+          "nombre": "Café Nube Demo"
+        },
+        {
+          "id": "2",
+          "nombre": "Tienda Brisa Demo"
+        }
+      ],
+      "usuario": [
+        {
+          "id": "1",
+          "pyme_id": "1",
+          "nombre": "Miguel Demo",
+          "correo": "miguel@example.test",
+          "rol": "propietario"
+        },
+        {
+          "id": "2",
+          "pyme_id": "1",
+          "nombre": "Analista Demo",
+          "correo": "analista@example.test",
+          "rol": "analista"
+        },
+        {
+          "id": "3",
+          "pyme_id": "2",
+          "nombre": "Sofía Demo",
+          "correo": "sofia@example.test",
+          "rol": "propietario"
+        }
+      ],
+      "sitio": [
+        {
+          "id": "1",
+          "pyme_id": "1",
+          "nombre": "Café Nube Demo",
+          "url": "https://cafe.example",
+          "autorizado": true
+        },
+        {
+          "id": "2",
+          "pyme_id": "2",
+          "nombre": "Tienda Brisa Demo",
+          "url": "https://tienda.example",
+          "autorizado": true
+        }
+      ],
+      "analisis": [
+        {
+          "id": "1",
+          "pyme_id": "1",
+          "sitio_id": "1",
+          "solicitante_id": "1",
+          "estado": "finalizado",
+          "motivo_cancelacion": null,
+          "creado_en": "2026-11-23T15:00:00.000Z"
+        },
+        {
+          "id": "2",
+          "pyme_id": "1",
+          "sitio_id": "1",
+          "solicitante_id": "1",
+          "estado": "pendiente",
+          "motivo_cancelacion": null,
+          "creado_en": "2026-11-23T16:00:00.000Z"
+        },
+        {
+          "id": "3",
+          "pyme_id": "2",
+          "sitio_id": "2",
+          "solicitante_id": "3",
+          "estado": "pendiente",
+          "motivo_cancelacion": null,
+          "creado_en": "2026-11-23T17:00:00.000Z"
+        }
+      ],
+      "hallazgo": [
+        {
+          "id": "1",
+          "analisis_id": "1",
+          "titulo": "Cabecera Content-Security-Policy ausente",
+          "severidad": "media",
+          "evidencia": "Respuesta simulada sin CSP",
+          "recomendacion": "Definir y probar una política de contenido",
+          "explicacion": "Solicite al proveedor configurar una protección adicional del navegador."
+        },
+        {
+          "id": "2",
+          "analisis_id": "1",
+          "titulo": "Cookie de sesión sin atributo Secure",
+          "severidad": "alta",
+          "evidencia": "Set-Cookie simulado sin Secure",
+          "recomendacion": "Aplicar Secure y usar HTTPS",
+          "explicacion": "Revise que la sesión se transmita solo por conexión cifrada."
+        }
+      ],
+      "informe": [
+        {
+          "id": "1",
+          "analisis_id": "1",
+          "tipo": "tecnico",
+          "version": 1,
+          "contenido": "Informe simulado: dos hallazgos de configuración; no demuestra explotación."
+        },
+        {
+          "id": "2",
+          "analisis_id": "1",
+          "tipo": "ejecutivo",
+          "version": 1,
+          "contenido": "Priorice proteger la sesión y coordine los ajustes con su proveedor."
+        }
+      ],
+      "auditoria": [
+        {
+          "id": "1",
+          "analisis_id": "1",
+          "evento": "finalizacion_demo",
+          "creado_en": "2026-11-23T15:01:00.000Z"
+        }
+      ]
+    },
+    "restricciones": [
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_check",
+        "tipo": "c",
+        "definicion": "CHECK ((((estado = 'cancelado'::text) AND (motivo_cancelacion IS NOT NULL) AND ((length(btrim((motivo_cancelacion)::text)) >= 1) AND (length(btrim((motivo_cancelacion)::text)) <= 250))) OR ((estado <> 'cancelado'::text) AND (motivo_cancelacion IS NULL))))"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_creado_en_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL creado_en"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_estado_check",
+        "tipo": "c",
+        "definicion": "CHECK ((estado = ANY (ARRAY['pendiente'::text, 'en_proceso'::text, 'finalizado'::text, 'fallido'::text, 'cancelado'::text])))"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_estado_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL estado"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_pyme_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (pyme_id) REFERENCES pyme(id)"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_pyme_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL pyme_id"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_sitio_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL sitio_id"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_sitio_id_pyme_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (sitio_id, pyme_id) REFERENCES sitio(id, pyme_id)"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_solicitante_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL solicitante_id"
+      },
+      {
+        "tabla": "analisis",
+        "nombre": "analisis_solicitante_id_pyme_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (solicitante_id, pyme_id) REFERENCES usuario(id, pyme_id)"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_analisis_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (analisis_id) REFERENCES analisis(id)"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_analisis_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL analisis_id"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_creado_en_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL creado_en"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_evento_check",
+        "tipo": "c",
+        "definicion": "CHECK ((length(btrim(evento)) > 0))"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_evento_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL evento"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "auditoria",
+        "nombre": "auditoria_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_analisis_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (analisis_id) REFERENCES analisis(id)"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_analisis_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL analisis_id"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_evidencia_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL evidencia"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_explicacion_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL explicacion"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_recomendacion_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL recomendacion"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_severidad_check",
+        "tipo": "c",
+        "definicion": "CHECK ((severidad = ANY (ARRAY['alta'::text, 'media'::text, 'baja'::text])))"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_severidad_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL severidad"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_titulo_check",
+        "tipo": "c",
+        "definicion": "CHECK ((length(btrim(titulo)) >= 5))"
+      },
+      {
+        "tabla": "hallazgo",
+        "nombre": "hallazgo_titulo_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL titulo"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_analisis_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (analisis_id) REFERENCES analisis(id)"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_analisis_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL analisis_id"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_analisis_id_tipo_version_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (analisis_id, tipo, version)"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_contenido_check",
+        "tipo": "c",
+        "definicion": "CHECK ((length(btrim(contenido)) > 0))"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_contenido_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL contenido"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_tipo_check",
+        "tipo": "c",
+        "definicion": "CHECK ((tipo = ANY (ARRAY['tecnico'::text, 'ejecutivo'::text])))"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_tipo_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL tipo"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_version_check",
+        "tipo": "c",
+        "definicion": "CHECK ((version > 0))"
+      },
+      {
+        "tabla": "informe",
+        "nombre": "informe_version_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL version"
+      },
+      {
+        "tabla": "pyme",
+        "nombre": "pyme_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "pyme",
+        "nombre": "pyme_nombre_check",
+        "tipo": "c",
+        "definicion": "CHECK ((length(btrim(nombre)) >= 3))"
+      },
+      {
+        "tabla": "pyme",
+        "nombre": "pyme_nombre_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL nombre"
+      },
+      {
+        "tabla": "pyme",
+        "nombre": "pyme_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_autorizado_check",
+        "tipo": "c",
+        "definicion": "CHECK ((autorizado = true))"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_autorizado_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL autorizado"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_id_pyme_id_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (id, pyme_id)"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_nombre_check",
+        "tipo": "c",
+        "definicion": "CHECK ((length(btrim(nombre)) >= 3))"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_nombre_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL nombre"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_pyme_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (pyme_id) REFERENCES pyme(id)"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_pyme_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL pyme_id"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_pyme_id_url_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (pyme_id, url)"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_url_check",
+        "tipo": "c",
+        "definicion": "CHECK ((url ~ '^https://[^ /]+'::text))"
+      },
+      {
+        "tabla": "sitio",
+        "nombre": "sitio_url_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL url"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_correo_check",
+        "tipo": "c",
+        "definicion": "CHECK (((correo = lower(btrim(correo))) AND (correo ~~ '%@%.%'::text)))"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_correo_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (correo)"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_correo_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL correo"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_id_pyme_id_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (id, pyme_id)"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_nombre_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL nombre"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id)"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_pyme_id_fkey",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (pyme_id) REFERENCES pyme(id)"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_pyme_id_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL pyme_id"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_rol_check",
+        "tipo": "c",
+        "definicion": "CHECK ((rol = ANY (ARRAY['propietario'::text, 'analista'::text, 'administrador'::text])))"
+      },
+      {
+        "tabla": "usuario",
+        "nombre": "usuario_rol_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL rol"
+      }
+    ],
+    "indices": [
+      {
+        "tablename": "analisis",
+        "indexname": "analisis_pkey",
+        "indexdef": "CREATE UNIQUE INDEX analisis_pkey ON public.analisis USING btree (id)"
+      },
+      {
+        "tablename": "analisis",
+        "indexname": "idx_analisis_sitio_fecha",
+        "indexdef": "CREATE INDEX idx_analisis_sitio_fecha ON public.analisis USING btree (sitio_id, creado_en DESC)"
+      },
+      {
+        "tablename": "auditoria",
+        "indexname": "auditoria_pkey",
+        "indexdef": "CREATE UNIQUE INDEX auditoria_pkey ON public.auditoria USING btree (id)"
+      },
+      {
+        "tablename": "hallazgo",
+        "indexname": "hallazgo_pkey",
+        "indexdef": "CREATE UNIQUE INDEX hallazgo_pkey ON public.hallazgo USING btree (id)"
+      },
+      {
+        "tablename": "hallazgo",
+        "indexname": "idx_hallazgo_analisis_severidad",
+        "indexdef": "CREATE INDEX idx_hallazgo_analisis_severidad ON public.hallazgo USING btree (analisis_id, severidad)"
+      },
+      {
+        "tablename": "informe",
+        "indexname": "informe_analisis_id_tipo_version_key",
+        "indexdef": "CREATE UNIQUE INDEX informe_analisis_id_tipo_version_key ON public.informe USING btree (analisis_id, tipo, version)"
+      },
+      {
+        "tablename": "informe",
+        "indexname": "informe_pkey",
+        "indexdef": "CREATE UNIQUE INDEX informe_pkey ON public.informe USING btree (id)"
+      },
+      {
+        "tablename": "pyme",
+        "indexname": "pyme_pkey",
+        "indexdef": "CREATE UNIQUE INDEX pyme_pkey ON public.pyme USING btree (id)"
+      },
+      {
+        "tablename": "sitio",
+        "indexname": "sitio_id_pyme_id_key",
+        "indexdef": "CREATE UNIQUE INDEX sitio_id_pyme_id_key ON public.sitio USING btree (id, pyme_id)"
+      },
+      {
+        "tablename": "sitio",
+        "indexname": "sitio_pkey",
+        "indexdef": "CREATE UNIQUE INDEX sitio_pkey ON public.sitio USING btree (id)"
+      },
+      {
+        "tablename": "sitio",
+        "indexname": "sitio_pyme_id_url_key",
+        "indexdef": "CREATE UNIQUE INDEX sitio_pyme_id_url_key ON public.sitio USING btree (pyme_id, url)"
+      },
+      {
+        "tablename": "usuario",
+        "indexname": "usuario_correo_key",
+        "indexdef": "CREATE UNIQUE INDEX usuario_correo_key ON public.usuario USING btree (correo)"
+      },
+      {
+        "tablename": "usuario",
+        "indexname": "usuario_id_pyme_id_key",
+        "indexdef": "CREATE UNIQUE INDEX usuario_id_pyme_id_key ON public.usuario USING btree (id, pyme_id)"
+      },
+      {
+        "tablename": "usuario",
+        "indexname": "usuario_pkey",
+        "indexdef": "CREATE UNIQUE INDEX usuario_pkey ON public.usuario USING btree (id)"
+      }
+    ],
+    "vistas": [
+      {
+        "viewname": "resumen_riesgo",
+        "definition": " SELECT a.id AS analisis_id,\n    a.pyme_id,\n    a.estado,\n    count(h.id) AS hallazgos,\n    count(h.id) FILTER (WHERE (h.severidad = 'alta'::text)) AS altos\n   FROM (analisis a\n     LEFT JOIN hallazgo h ON ((h.analisis_id = a.id)))\n  GROUP BY a.id;"
+      }
+    ],
+    "secuencias": [
+      {
+        "nombre": "analisis_id_seq",
+        "last_value": "3",
+        "is_called": true
+      },
+      {
+        "nombre": "auditoria_id_seq",
+        "last_value": "1",
+        "is_called": true
+      },
+      {
+        "nombre": "hallazgo_id_seq",
+        "last_value": "2",
+        "is_called": true
+      },
+      {
+        "nombre": "informe_id_seq",
+        "last_value": "2",
+        "is_called": true
+      },
+      {
+        "nombre": "pyme_id_seq",
+        "last_value": "2",
+        "is_called": true
+      },
+      {
+        "nombre": "sitio_id_seq",
+        "last_value": "2",
+        "is_called": true
+      },
+      {
+        "nombre": "usuario_id_seq",
+        "last_value": "3",
+        "is_called": true
+      }
+    ]
+  }
+}

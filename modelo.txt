@@ -1,0 +1,5 @@
+GARMR 1.0 - modelo académico propuesto a partir de la descripción del usuario.
+pyme 1:N usuario y sitio; sitio 1:N analisis; usuario 1:N analisis solicitados.
+analisis 1:N hallazgo, informe y auditoria.
+RF-G01 registrar sitio HTTPS autorizado; RF-G02 solicitar análisis; RF-G03 consultar resultados; RF-G04 alternar informe técnico/ejecutivo; RF-G05 cancelar pendiente con motivo; RC-G01 integridad de pyme; RC-G02 control de privilegios.
+Las FK compuestas impiden enlazar sitio y solicitante de pymes distintas. No implementan por sí solas aislamiento de consultas. Las severidades alta/media/baja son una categorización académica propia y no una puntuación CVSS certificada. URL HTTPS en SQL es comprobación básica, no defensa de red.

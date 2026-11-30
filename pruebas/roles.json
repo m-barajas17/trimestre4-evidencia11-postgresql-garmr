@@ -1,0 +1,60 @@
+{
+  "sql": "CREATE ROLE garmr_lectura NOLOGIN;\r\nCREATE ROLE garmr_operacion NOLOGIN;\r\nCREATE ROLE garmr_migracion NOLOGIN;\r\nREVOKE CREATE ON SCHEMA public FROM PUBLIC;\r\nGRANT USAGE ON SCHEMA public TO garmr_lectura,garmr_operacion;\r\nGRANT SELECT ON sitio,analisis,hallazgo,informe,resumen_riesgo TO garmr_lectura;\r\nGRANT SELECT,INSERT,UPDATE ON sitio,analisis,hallazgo,informe,auditoria TO garmr_operacion;\r\nGRANT SELECT ON usuario,pyme TO garmr_operacion;\r\nGRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO garmr_operacion;\r\nGRANT EXECUTE ON FUNCTION cancelar_analisis(bigint,bigint,text) TO garmr_operacion;\r\nGRANT USAGE,CREATE ON SCHEMA public TO garmr_migracion;\r\n-- El rol de operación es de servicio confiable. El aislamiento de lectura por pyme requiere API autenticada o RLS; no está implementado aquí. Para alterar objetos existentes, la migración requiere su propiedad mediante una sesión administrada.\r\n",
+  "resultados": [
+    {
+      "command": "CREATE",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "CREATE",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "CREATE",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "REVOKE",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "GRANT",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "GRANT",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "GRANT",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "GRANT",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "GRANT",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "GRANT",
+      "rowCount": null,
+      "rows": []
+    },
+    {
+      "command": "GRANT",
+      "rowCount": null,
+      "rows": []
+    }
+  ]
+}

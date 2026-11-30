@@ -1,0 +1,49 @@
+[
+  {
+    "role": "garmr_lectura",
+    "sql": "SELECT * FROM informe ORDER BY id",
+    "code": null,
+    "observado": "permitido",
+    "filas": [
+      {
+        "id": "1",
+        "analisis_id": "1",
+        "tipo": "tecnico",
+        "version": 1,
+        "contenido": "Informe simulado: dos hallazgos de configuración; no demuestra explotación."
+      },
+      {
+        "id": "2",
+        "analisis_id": "1",
+        "tipo": "ejecutivo",
+        "version": 1,
+        "contenido": "Priorice proteger la sesión y coordine los ajustes con su proveedor."
+      }
+    ],
+    "aprobado": true
+  },
+  {
+    "role": "garmr_lectura",
+    "sql": "INSERT INTO sitio(pyme_id,nombre,url,autorizado) VALUES(1,'No permitido','https://otro.example',true)",
+    "code": "42501",
+    "observado": "42501",
+    "mensaje": "permission denied for table sitio",
+    "aprobado": true
+  },
+  {
+    "role": "garmr_operacion",
+    "sql": "INSERT INTO sitio(pyme_id,nombre,url,autorizado) VALUES(1,'Permitido demo','https://otro.example',true)",
+    "code": null,
+    "observado": "permitido",
+    "filas": [],
+    "aprobado": true
+  },
+  {
+    "role": "garmr_operacion",
+    "sql": "DROP TABLE informe",
+    "code": "42501",
+    "observado": "42501",
+    "mensaje": "must be owner of table informe",
+    "aprobado": true
+  }
+]

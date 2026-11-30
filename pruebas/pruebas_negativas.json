@@ -1,0 +1,34 @@
+[
+  {
+    "caso": 1,
+    "sql": "INSERT INTO sitio(pyme_id,nombre,url,autorizado) VALUES (99999,'Inexistente','https://ausente.example',true)",
+    "esperado": "23503",
+    "observado": "23503",
+    "mensaje": "insert or update on table \"sitio\" violates foreign key constraint \"sitio_pyme_id_fkey\"",
+    "aprobado": true
+  },
+  {
+    "caso": 2,
+    "sql": "UPDATE analisis SET estado='cancelado' WHERE id=2",
+    "esperado": "23514",
+    "observado": "23514",
+    "mensaje": "new row for relation \"analisis\" violates check constraint \"analisis_check\"",
+    "aprobado": true
+  },
+  {
+    "caso": 3,
+    "sql": "INSERT INTO analisis(pyme_id,sitio_id,solicitante_id,estado) VALUES(1,1,3,'pendiente')",
+    "esperado": "23503",
+    "observado": "23503",
+    "mensaje": "insert or update on table \"analisis\" violates foreign key constraint \"analisis_solicitante_id_pyme_id_fkey\"",
+    "aprobado": true
+  },
+  {
+    "caso": 4,
+    "sql": "INSERT INTO sitio(pyme_id,nombre,url,autorizado) VALUES(1,'Duplicado','https://cafe.example',true)",
+    "esperado": "23505",
+    "observado": "23505",
+    "mensaje": "duplicate key value violates unique constraint \"sitio_pyme_id_url_key\"",
+    "aprobado": true
+  }
+]
